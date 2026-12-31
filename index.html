@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 ✨</title>
+  <!-- Load Tailwind CSS for sleek responsive glassmorphic UI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts for the 4 selectable font styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Great+Vibes&family=Inter:wght@300;400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Dynamic Night Sky Gradient Background -->
+  <div id="sky-bg"></div>
+
+  <!-- Full-Screen Fireworks & Stars Canvas -->
+  <canvas id="fw-canvas"></canvas>
+
+  <!-- Centered Greeting Overlay (pointer-events-none so clicks pass through to launch fireworks) -->
+  <main class="fixed inset-0 z-10 pointer-events-none flex flex-col items-center justify-center px-6 text-center">
+    <!-- Optional Celebration / Countdown Banner -->
+    <div id="countdown-banner" class="pulse-soft mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs sm:text-sm font-medium tracking-wider uppercase backdrop-blur-md text-amber-200 shadow-lg">
+      <span>✨</span>
+      <span id="countdown-text">Welcome to 2027</span>
+      <span>✨</span>
+    </div>
+
+    <!-- Main Glowing Title -->
+    <h1 id="hero-title" class="hero-glow font-serif-elegant font-extrabold tracking-tight text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-tight max-w-5xl break-words">
+      Happy New Year 2027
+    </h1>
+
+    <!-- Warm Sub-Message -->
+    <p id="hero-subtitle" class="mt-4 sm:mt-6 text-base sm:text-xl md:text-2xl text-white/90 font-light max-w-2xl leading-relaxed drop-shadow-md">
+      Wishing you joy, health, and endless possibilities.
+    </p>
+
+    <!-- Sender Signature -->
+    <p id="hero-signature" class="mt-4 text-sm sm:text-lg font-medium tracking-wide text-amber-300/95 drop-shadow">
+      — From Your Friends
+    </p>
+  </main>
+
+  <!-- First-Interaction Subtle Hint -->
+  <div id="interaction-hint" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-20 pointer-events-none rounded-full glass px-4 py-2 text-xs sm:text-sm text-white/85 whitespace-nowrap transition-opacity duration-700">
+    Tap anywhere for fireworks &amp; music ✨
+  </div>
+
+  <!-- Top-Left Floating Quick Actions: Music Toggle + Share Button -->
+  <div class="fixed top-4 left-4 z-30 flex items-center gap-2.5">
+    <button id="music-toggle" type="button" title="Toggle Music"
+      class="glass flex items-center gap-2 rounded-full px-3.5 py-2.5 text-xs sm:text-sm font-medium text-white hover:bg-white/15 active:scale-95 transition">
+      <svg id="icon-sound-off" class="w-4 h-4 text-white/80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6" />
+      </svg>
+      <svg id="icon-sound-on" class="w-4 h-4 text-amber-300 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+      </svg>
+      <span id="music-label" class="hidden sm:inline">Play Music</span>
+    </button>
+
+    <button id="quick-share-btn" type="button" title="Copy Shareable Link"
+      class="glass flex items-center gap-2 rounded-full px-3.5 py-2.5 text-xs sm:text-sm font-medium text-amber-200 hover:bg-white/15 active:scale-95 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13" />
+      </svg>
+      <span class="hidden sm:inline">Share</span>
+    </button>
+  </div>
+
+  <!-- Top-Right Floating Customize Button -->
+  <button id="drawer-toggle" type="button" title="Customize Page"
+    class="fixed top-4 right-4 z-30 glass flex items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/15 active:scale-95 transition">
+    <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+    </svg>
+    <span>Customize</span>
+  </button>
+
+  <!-- Collapsible Live Customizer Drawer -->
+  <aside id="customizer-drawer" class="closed fixed top-0 right-0 z-40 h-full w-full max-w-sm glass border-l border-white/15 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+      <div>
+        <h2 class="text-base font-bold tracking-tight text-white">Customize Celebration</h2>
+        <p class="text-[11px] text-white/60">Every change updates live &amp; saves in your link</p>
+      </div>
+      <button id="drawer-close" type="button" aria-label="Close Customizer"
+        class="rounded-full p-2 text-white/70 hover:text-white hover:bg-white/10 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable Controls -->
+    <div class="drawer-scroll flex-1 overflow-y-auto px-5 py-4 space-y-6 text-sm">
+
+      <!-- Section 1: Greeting Text -->
+      <section class="space-y-3">
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-amber-300/90">Greeting Text</h3>
+
+        <div>
+          <label for="input-title" class="block text-xs text-white/75 mb-1">Main Title</label>
+          <input id="input-title" type="text" maxlength="60"
+            class="w-full rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-white placeholder-white/40 focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label for="input-subtitle" class="block text-xs text-white/75 mb-1">Subtitle / Wish Message</label>
+          <textarea id="input-subtitle" rows="2" maxlength="180"
+            class="w-full rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-white placeholder-white/40 focus:outline-none focus:border-amber-400 resize-none"></textarea>
+        </div>
+
+        <div>
+          <label for="input-signature" class="block text-xs text-white/75 mb-1">Sender Signature</label>
+          <input id="input-signature" type="text" maxlength="50"
+            class="w-full rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-white placeholder-white/40 focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label for="select-font" class="block text-xs text-white/75 mb-1">Font Style</label>
+          <select id="select-font"
+            class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+            <option value="font-serif-elegant">Elegant Serif (Cinzel)</option>
+            <option value="font-sans-modern">Modern Sans (Inter)</option>
+            <option value="font-script-festive">Festive Script (Great Vibes)</option>
+            <option value="font-display-bold">Bold Display (Syne)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Section 2: Colors & Sky Theme -->
+      <section class="space-y-3 pt-4 border-t border-white/10">
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-amber-300/90">Colors &amp; Sky Theme</h3>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-theme="midnight-gold" class="theme-preset rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs hover:bg-white/15 transition text-left">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 mr-1.5"></span>Midnight Gold
+          </button>
+          <button type="button" data-theme="deep-nebula" class="theme-preset rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs hover:bg-white/15 transition text-left">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-fuchsia-400 mr-1.5"></span>Deep Nebula
+          </button>
+          <button type="button" data-theme="royal-emerald" class="theme-preset rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs hover:bg-white/15 transition text-left">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 mr-1.5"></span>Royal Emerald
+          </button>
+          <button type="button" data-theme="rose-dusk" class="theme-preset rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs hover:bg-white/15 transition text-left">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-400 mr-1.5"></span>Rose Dusk
+          </button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 pt-1">
+          <div class="flex flex-col items-center gap-1">
+            <input id="color-glow" type="color" />
+            <span class="text-[10px] text-white/60">Glow</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <input id="color-bg-top" type="color" />
+            <span class="text-[10px] text-white/60">Sky Top</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <input id="color-bg-mid" type="color" />
+            <span class="text-[10px] text-white/60">Sky Mid</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <input id="color-bg-bottom" type="color" />
+            <span class="text-[10px] text-white/60">Sky Low</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Fireworks -->
+      <section class="space-y-3 pt-4 border-t border-white/10">
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-amber-300/90">Fireworks</h3>
+
+        <div>
+          <label for="select-fw-palette" class="block text-xs text-white/75 mb-1">Color Palette</label>
+          <select id="select-fw-palette"
+            class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+            <option value="gold-white">Gold &amp; White</option>
+            <option value="rainbow">Rainbow Celebration</option>
+            <option value="neon-cyber">Neon Cyber</option>
+            <option value="warm-sunset">Warm Sunset</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-white/75 mb-1">
+            <span>Burst Frequency</span>
+            <span id="val-frequency">5</span>
+          </div>
+          <input id="range-frequency" type="range" min="1" max="10" step="1" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-white/75 mb-1">
+            <span>Launch Speed</span>
+            <span id="val-speed">5</span>
+          </div>
+          <input id="range-speed" type="range" min="2" max="10" step="1" class="w-full" />
+        </div>
+      </section>
+
+      <!-- Section 4: Music -->
+      <section class="space-y-3 pt-4 border-t border-white/10">
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-amber-300/90">Music &amp; Audio</h3>
+
+        <div>
+          <label for="select-music" class="block text-xs text-white/75 mb-1">Synthesized Melody</label>
+          <select id="select-music"
+            class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+            <option value="auld">Classic Auld Lang Syne</option>
+            <option value="chimes">Festive Chimes</option>
+            <option value="synth">Upbeat Celebration Synth</option>
+            <option value="bells">Gentle Midnight Bells</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs text-white/75 mb-1">
+            <span>Volume</span>
+            <span id="val-volume">60%</span>
+          </div>
+          <input id="range-volume" type="range" min="0" max="100" step="5" class="w-full" />
+        </div>
+      </section>
+
+      <!-- Section 5: Toggles -->
+      <section class="space-y-3 pt-4 border-t border-white/10">
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-amber-300/90">Display Options</h3>
+
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-xs text-white/85">Twinkling Stars</span>
+          <input id="toggle-stars" type="checkbox" class="h-4 w-4 accent-amber-400 rounded" />
+        </label>
+
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-xs text-white/85">Auto-Launch Fireworks</span>
+          <input id="toggle-autofw" type="checkbox" class="h-4 w-4 accent-amber-400 rounded" />
+        </label>
+
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-xs text-white/85">Show Countdown / Banner</span>
+          <input id="toggle-banner" type="checkbox" class="h-4 w-4 accent-amber-400 rounded" />
+        </label>
+      </section>
+    </div>
+
+    <!-- Drawer Footer Actions -->
+    <div class="p-4 border-t border-white/10 space-y-2.5 bg-black/20">
+      <div id="short-url-preview" class="hidden rounded-xl border border-amber-300/30 bg-slate-950/70 px-3 py-2 text-[11px] text-amber-200 break-all select-all"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="copy-link-btn" type="button"
+          class="w-full rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-950 shadow-lg hover:brightness-110 active:scale-[0.98] transition">
+          Copy Link
+        </button>
+        <button id="shorten-link-btn" type="button"
+          class="w-full rounded-xl border border-amber-300/40 bg-amber-400/15 px-3 py-2.5 text-xs sm:text-sm font-bold text-amber-200 hover:bg-amber-400/25 active:scale-[0.98] transition disabled:opacity-60 disabled:cursor-wait">
+          Shorten URL
+        </button>
+      </div>
+      <button id="reset-btn" type="button"
+        class="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 hover:bg-white/15 active:scale-[0.98] transition">
+        Reset to Default
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden-toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-amber-400 text-slate-950 px-5 py-2.5 text-sm font-semibold shadow-2xl">
+    Shareable link copied!
+  </div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
