@@ -169,7 +169,7 @@
     const now = Date.now();
     const diff = target - now;
     if (diff <= 0) {
-      elCountdownText.textContent = "Happy New Year 2027!";
+      elCountdownText.textContent = "Let's celebrate!";
       return;
     }
     const d = Math.floor(diff / 86400000);
