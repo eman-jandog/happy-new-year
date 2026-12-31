@@ -15,7 +15,7 @@
     frequency: 5,
     speed: 5,
     music: "auld",
-    volume: 60,
+    volume: 80,
     showStars: true,
     autoFw: true,
     showBanner: true
