@@ -5,7 +5,7 @@
   const DEFAULT_STATE = {
     title: "Happy New Year 2027",
     subtitle: "Wishing you joy, health, and endless possibilities.",
-    signature: "— From Your Friends",
+    signature: "— From My Family",
     font: "font-serif-elegant",
     glowColor: "#fbbf24",
     bgTop: "#050816",
