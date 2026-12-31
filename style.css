@@ -1,11 +1,11 @@
 
-/* Base reset and full-viewport layout */
-* {
+  /* Base reset and full-viewport layout */
+  * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
-}
+  }
 
-html, body {
+  html, body {
     margin: 0;
     padding: 0;
     width: 100%;
@@ -14,19 +14,19 @@ html, body {
     font-family: 'Inter', sans-serif;
     color: #ffffff;
     user-select: none;
-}
+  }
 
-/* Dynamic sky background managed via CSS custom properties */
-#sky-bg {
+  /* Dynamic sky background managed via CSS custom properties */
+  #sky-bg {
     position: fixed;
     inset: 0;
     z-index: 0;
     background: linear-gradient(180deg, var(--bg-top, #050816) 0%, var(--bg-mid, #0d1633) 55%, var(--bg-bottom, #1a1026) 100%);
     transition: background 0.6s ease;
-}
+  }
 
-/* Full-screen interactive fireworks canvas */
-#fw-canvas {
+  /* Full-screen interactive fireworks canvas */
+  #fw-canvas {
     position: fixed;
     inset: 0;
     width: 100%;
@@ -35,63 +35,63 @@ html, body {
     display: block;
     cursor: crosshair;
     touch-action: manipulation;
-}
+  }
 
-/* Font family classes controlled by user selection */
-.font-serif-elegant { font-family: 'Cinzel', Georgia, serif; }
-.font-sans-modern   { font-family: 'Inter', system-ui, sans-serif; }
-.font-script-festive{ font-family: 'Great Vibes', cursive; }
-.font-display-bold  { font-family: 'Syne', sans-serif; }
+  /* Font family classes controlled by user selection */
+  .font-serif-elegant { font-family: 'Cinzel', Georgia, serif; }
+  .font-sans-modern   { font-family: 'Inter', system-ui, sans-serif; }
+  .font-script-festive{ font-family: 'Great Vibes', cursive; }
+  .font-display-bold  { font-family: 'Syne', sans-serif; }
 
-/* Glowing hero title styling */
-.hero-glow {
+  /* Glowing hero title styling */
+  .hero-glow {
     text-shadow:
-    0 0 12px var(--glow-color, #fbbf24),
-    0 0 28px var(--glow-color, #fbbf24),
-    0 0 56px rgba(255, 255, 255, 0.25);
+      0 0 12px var(--glow-color, #fbbf24),
+      0 0 28px var(--glow-color, #fbbf24),
+      0 0 56px rgba(255, 255, 255, 0.25);
     transition: text-shadow 0.35s ease, color 0.35s ease;
-}
+  }
 
-/* Subtle pulse for the countdown/celebration pill */
-@keyframes softPulse {
+  /* Subtle pulse for the countdown/celebration pill */
+  @keyframes softPulse {
     0%, 100% { transform: scale(1); opacity: 0.92; }
     50% { transform: scale(1.03); opacity: 1; }
-}
-.pulse-soft {
+  }
+  .pulse-soft {
     animation: softPulse 3.5s ease-in-out infinite;
-}
+  }
 
-/* Glassmorphic panel aesthetic */
-.glass {
+  /* Glassmorphic panel aesthetic */
+  .glass {
     background: rgba(12, 16, 30, 0.68);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-}
+  }
 
-/* Custom sleek scrollbar for the customizer drawer */
-.drawer-scroll::-webkit-scrollbar {
+  /* Custom sleek scrollbar for the customizer drawer */
+  .drawer-scroll::-webkit-scrollbar {
     width: 6px;
-}
-.drawer-scroll::-webkit-scrollbar-track {
+  }
+  .drawer-scroll::-webkit-scrollbar-track {
     background: transparent;
-}
-.drawer-scroll::-webkit-scrollbar-thumb {
+  }
+  .drawer-scroll::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.22);
     border-radius: 999px;
-}
+  }
 
-/* Custom range slider styling */
-input[type="range"] {
+  /* Custom range slider styling */
+  input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
     height: 5px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.2);
     outline: none;
-}
-input[type="range"]::-webkit-slider-thumb {
+  }
+  input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
     width: 16px;
@@ -101,10 +101,10 @@ input[type="range"]::-webkit-slider-thumb {
     cursor: pointer;
     box-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
     border: 2px solid #fff;
-}
+  }
 
-/* Color input polish */
-input[type="color"] {
+  /* Color input polish */
+  input[type="color"] {
     -webkit-appearance: none;
     border: none;
     width: 34px;
@@ -113,31 +113,31 @@ input[type="color"] {
     padding: 0;
     background: transparent;
     cursor: pointer;
-}
-input[type="color"]::-webkit-color-swatch-wrapper {
+  }
+  input[type="color"]::-webkit-color-swatch-wrapper {
     padding: 0;
-}
-input[type="color"]::-webkit-color-swatch {
+  }
+  input[type="color"]::-webkit-color-swatch {
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 10px;
-}
+  }
 
-/* Drawer slide transition */
-#customizer-drawer {
+  /* Drawer slide transition */
+  #customizer-drawer {
     transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-}
-#customizer-drawer.closed {
+  }
+  #customizer-drawer.closed {
     transform: translateX(105%);
     opacity: 0;
     pointer-events: none;
-}
+  }
 
-/* Toast animation */
-#toast {
+  /* Toast animation */
+  #toast {
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-}
-#toast.hidden-toast {
+  }
+  #toast.hidden-toast {
     transform: translate(-50%, 24px);
     opacity: 0;
     pointer-events: none;
-}
+  }
